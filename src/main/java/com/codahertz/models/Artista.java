@@ -3,7 +3,8 @@ package com.codahertz.models;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
-
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import java.util.Set;
 
 @Entity
 @Table(name = "artistas")
@@ -23,4 +24,8 @@ public class Artista {
 
     @Column(length = 1000)
     private String biografia;
+
+    @OneToMany(mappedBy = "artista", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @JsonManagedReference
+    private Set<Cancion> canciones;
 }

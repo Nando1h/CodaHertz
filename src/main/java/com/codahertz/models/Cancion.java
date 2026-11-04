@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import com.fasterxml.jackson.annotation.JsonBackReference;
 
 @Data
 @NoArgsConstructor
@@ -17,8 +18,16 @@ public class Cancion {
     private Long id;
 
     private String titulo;
-    private String artista; 
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "artista_id")
+    @JsonBackReference
+    private Artista artista; 
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "genero_id")
+    @JsonBackReference
+    private Genero genero;
 
     @Column(length = 500)
     private String descripcion;
