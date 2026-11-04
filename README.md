@@ -32,3 +32,30 @@ El objetivo es ofrecer una comunidad donde las personas compartan su opinión so
 | Documentación de la API | springdoc-openapi (Swagger) |
 | Construcción de la API REST | Spring Web |
 | Pruebas automatizadas | Spring Boot Starter Test |
+
+```mermaid
+erDiagram
+    ARTISTA ||--o{ CANCION : "tiene"
+    GENERO ||--o{ CANCION : "tiene"
+
+    ARTISTA {
+        Long id PK
+        String nombre
+        String pais_origen
+        String biografia
+    }
+
+    GENERO {
+        Long id PK
+        String nombre
+        String descripcion
+    }
+
+    CANCION {
+        Long id PK
+        String titulo
+        String descripcion
+        String enlace
+        Long artista_id FK
+        Long genero_id FK
+    }
