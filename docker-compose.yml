@@ -1,39 +1,33 @@
-version: '3.8'
-
 services:
   app:
-    build:
-      context: .
-      dockerfile: .devcontainer/Dockerfile
+    image: mcr.microsoft.com/devcontainers/java:1-17-bookworm
     volumes:
-      - .:/workspaces/CodaHertz
+      - .:/workspaces/CodaHertz:cached
     command: sleep infinity
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     environment:
-      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/codahertz
-      - SPRING_DATASOURCE_USERNAME=codahertz
-      - SPRING_DATASOURCE_PASSWORD=codahertz
-    networks:
-      - codahertz-network
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/codahertz
+      SPRING_DATASOURCE_USERNAME: codahertz
+      SPRING_DATASOURCE_PASSWORD: codahertz
 
   db:
     image: postgres:16
     restart: unless-stopped
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: postgres
+      POSTGRES_USER: codahertz
+      POSTGRES_PASSWORD: codahertz
+      POSTGRES_DB: codahertz
     ports:
       - "5432:5432"
     volumes:
       - postgres-data:/var/lib/postgresql/data
-    networks:
-      - codahertz-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U codahertz -d codahertz"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
 volumes:
   postgres-data:
-
-networks:
-  codahertz-network:
-    driver: bridge

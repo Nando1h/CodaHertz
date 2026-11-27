@@ -1,6 +1,8 @@
 {
   "name": "CodaHertz Dev",
-  "image": "mcr.microsoft.com/devcontainers/java:1-17-bookworm",
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/CodaHertz",
   "features": {
     "ghcr.io/devcontainers/features/java:1": {
       "version": "17",
@@ -15,6 +17,5 @@
       ]
     }
   },
-  "forwardPorts": [8080]
+  "forwardPorts": [8080, 5432]
 }
-

@@ -1,0 +1,707 @@
+/* CodaHertz — catálogo de discos: papel frío, tinta, reglas y un solo acento cálido. */
+
+:root {
+  --paper: #0b0d10;      /* fondo */
+  --surface: #161a21;    /* inputs y avisos */
+  --ink: #eceef0;        /* texto principal */
+  --ink-2: #a3aab6;      /* texto secundario */
+  --rule: #2c323c;       /* líneas separadoras */
+  --accent: #a57cf0;     /* azul más claro para que se lea sobre negro */
+  --accent-ink: #c4a8ff;
+  --tape: #f4c430;
+  --danger: #ff6b63;
+
+  --display: 'Roboto Mono', ui-monospace, monospace;
+  --text: 'Roboto Mono', ui-monospace, monospace;
+
+  --measure: 68ch;
+  --gap: 1rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  min-height: 100vh;
+  background-image: radial-gradient(var(--rule) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 800;
+  line-height: 1.02;
+  margin: 0;
+  letter-spacing: 0;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.5rem 0.8rem;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- barra superior ---------- */
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 2rem;
+  padding: 0.9rem clamp(1rem, 4vw, 2.5rem);
+  border-bottom: 2px solid var(--ink);
+}
+
+.brand {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.7rem;
+  line-height: 1;
+  color: #151a24;
+  background:#6b3fd4;
+  padding: 0.15rem 0.5rem 0.2rem;
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  flex: 1;
+}
+
+.menu a {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+  padding-block: 0.2rem;
+  border-bottom: 2px solid transparent;
+}
+
+.menu a:hover {
+  border-bottom-color: var(--ink);
+}
+
+.menu a[aria-current='page'] {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+}
+
+.session {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  color: var(--ink-2);
+}
+
+/* ---------- contenedor ---------- */
+
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 2.75rem) clamp(1rem, 4vw, 2.5rem) 4rem;
+  outline: none;
+}
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+.page-head .lede {
+  color: var(--ink-2);
+  margin-top: 0.4rem;
+  max-width: var(--measure);
+}
+
+.back {
+  display: inline-block;
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+}
+
+.loading,
+.empty {
+  font-family: var(--display);
+  font-size: 1.45rem;
+  color: var(--ink-2);
+  padding: 1.5rem 0;
+}
+
+.notice {
+  border-left: 4px solid var(--danger);
+  background: var(--surface);
+  padding: 0.9rem 1rem;
+}
+
+.muted {
+  color: var(--ink-2);
+  font-size: 0.95rem;
+}
+
+/* ---------- botones y enlaces ---------- */
+
+.btn {
+  display: inline-block;
+  font: inherit;
+  font-weight: 700;
+  background: #6b3fd4;
+  color: #151a24;
+  border: 2px solid #6b3fd4;
+  border-radius: 2px;
+  padding: 0.6rem 1.1rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.link-btn {
+  font: inherit;
+  font-weight: 700;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.link-btn:hover {
+  color: var(--accent-ink);
+}
+
+.danger,
+.link-btn.danger {
+  color: var(--danger);
+}
+
+.link {
+  color: var(--ink-2);
+}
+
+/* ---------- formularios ---------- */
+
+.form,
+.auth-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.form.narrow {
+  max-width: 34rem;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  font-weight: 400;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1.5px solid var(--ink-2);
+  border-radius: 2px;
+  padding: 0.55rem 0.7rem;
+  width: 100%;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 4.5rem;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+.form-error {
+  color: var(--danger);
+  font-weight: 700;
+  min-height: 1.2em;
+  font-size: 0.95rem;
+}
+
+.form-error:empty {
+  display: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.filters,
+.inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.filters label,
+.inline-form label {
+  flex: 1 1 14rem;
+}
+
+.inline-form .btn {
+  flex: 0 0 auto;
+}
+
+/* ---------- listas de pistas (canciones y playlists) ----------
+   Las reglas separan los registros; la estructura lleva la información. */
+
+.tracks,
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--ink);
+}
+
+.track,
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem 2rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.track-body,
+.row-body {
+  min-width: 0;
+  max-width: var(--measure);
+}
+
+.track-title {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+
+.row-title {
+  font-size: 1.6rem;
+}
+
+.row-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.row-title a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.track-meta,
+.row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.1rem;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+  margin-top: 0.25rem;
+}
+
+.track-meta span + span {
+  padding-left: 1.1rem;
+  border-left: 1px solid var(--rule);
+}
+
+.track-desc,
+.row-desc {
+  margin-top: 0.45rem;
+  color: var(--ink);
+}
+
+.track-desc {
+  max-width: var(--measure);
+}
+
+.row-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ext {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-weight: 700;
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  align-items: center;
+  flex: 0 0 auto;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+/* ---------- dos columnas: formulario y lista ---------- */
+
+.split {
+  display: grid;
+  gap: 2rem;
+}
+
+.split-form {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.split-form h2 {
+  margin-bottom: 1rem;
+}
+
+.split-form .form {
+  gap: 0.85rem;
+}
+
+@media (min-width: 860px) {
+  .split {
+    grid-template-columns: minmax(16rem, 20rem) 1fr;
+    align-items: start;
+  }
+
+  .split-form {
+    border-bottom: none;
+    border-right: 1px solid var(--rule);
+    padding: 0 2rem 0 0;
+    position: sticky;
+    top: 1.5rem;
+  }
+}
+
+/* ---------- entrada y registro ---------- */
+
+.auth {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+  padding-block: clamp(1rem, 6vh, 4rem);
+}
+
+.auth-brand {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.wordmark {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(4.5rem, 18vw, 9.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.wordmark-hz {
+  color: #151a24;
+  background: var(--tape);
+  padding: 0 0.12em 0.04em;
+  margin-top: 0.06em;
+  transform-origin: left center;
+  animation: despliegue 620ms cubic-bezier(0.2, 0.7, 0.1, 1) both;
+}
+
+@keyframes despliegue {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.auth-lede {
+  font-size: 1.25rem;
+  max-width: 26ch;
+  color: var(--ink-2);
+}
+
+.auth-form {
+  border-top: 2px solid var(--ink);
+  padding-top: 1.5rem;
+}
+
+.auth-form h1 {
+  font-size: 2.4rem;
+}
+
+@media (min-width: 860px) {
+  .auth {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 4rem;
+  }
+
+  .auth-form {
+    border-top: none;
+    border-left: 2px solid var(--ink);
+    padding: 0 0 0 3.5rem;
+  }
+}
+
+/* ---------- notificación ---------- */
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translate(-50%, 1rem);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.75rem 1.1rem;
+  border-radius: 2px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease, transform 200ms ease;
+  max-width: min(90vw, 30rem);
+  text-align: center;
+  z-index: 20;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- movimiento reducido ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 1.5px solid var(--rule);
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.1rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.icon-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.icon-btn.danger:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.nota {
+  font-size: 1.1em;
+  display: inline-block;
+  transform-origin: 50% 80%;
+  animation: balanceo 1.6s ease-in-out infinite;
+}
+
+@keyframes balanceo {
+  0%, 100% { transform: rotate(-12deg); }
+  50%      { transform: rotate(12deg); }
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  background: #6b3fd4;
+  z-index: 5;
+}
+
+.calificar {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  margin-top: 0.5rem;
+}
+
+.estrella-btn {
+  font: inherit;
+  font-size: 1.6rem;
+  line-height: 1;
+  padding: 0.1rem 0.15rem;
+  background: none;
+  border: none;
+  color: var(--rule);
+  cursor: pointer;
+}
+
+.estrella-btn.llena {
+  color: var(--tape);
+}
+
+.estrella-btn:hover,
+.estrella-btn:hover ~ .estrella-btn,
+.estrella-btn:focus-visible {
+  color: var(--tape);
+}
+
+
+/* ---------- portada: imagen o disco por defecto ---------- */
+
+.track {
+  align-items: flex-start;
+}
+
+.track-body {
+  flex: 1 1 auto;
+  max-width: none;
+}
+
+.portada {
+  display: block;
+  flex: 0 0 5rem;
+  width: 5rem;
+  height: 5rem;
+  object-fit: cover;
+  border: 1.5px solid var(--rule);
+  border-radius: 2px;
+  background: var(--surface);
+}
+
+.portada-vacia {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--accent);
+}
+/* ---------- portada más grande ---------- */
+
+.portada {
+  flex: 0 0 8rem;
+  width: 8rem;
+  height: 8rem;
+}
+
+.portada-vacia {
+  font-size: 4rem;
+}
+/* ---------- bloque "Hertz" en morado (pantalla de entrada) ---------- */
+
+.wordmark-hz {
+  color: #000000;
+  background: #6b3fd4;
+}
+
+/* ---------- canciones en recuadro morado brillante ---------- */
+
+.track {
+  margin-bottom: 0.75rem;
+  padding: 1rem 1.1rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow: 0 0 6px #a57cf0, 0 0 18px rgba(107, 63, 212, 0.55);
+  transition: box-shadow 200ms ease;
+}
+
+.track:hover {
+  box-shadow: 0 0 10px #c4a8ff, 0 0 26px rgba(107, 63, 212, 0.8);
+}

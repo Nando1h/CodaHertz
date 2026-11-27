@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CodaHertz</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#app">Saltar al contenido</a>
+
+  <header class="topbar" id="nav" hidden>
+    <a class="brand" href="#/canciones">CodaHertz <i class="ti ti-music nota" aria-hidden="true"></i></a>
+    <nav aria-label="Principal" class="menu">
+      <a href="#/canciones" data-nav="canciones"><i class="ti ti-music" aria-hidden="true"></i> Canciones</a>
+      <a href="#/artistas" data-nav="artistas"><i class="ti ti-microphone" aria-hidden="true"></i> Artistas</a>
+      <a href="#/generos" data-nav="generos"><i class="ti ti-category" aria-hidden="true"></i> Géneros</a>
+      <a href="#/playlists" data-nav="playlists"><i class="ti ti-playlist" aria-hidden="true"></i> Playlists</a>
+    </nav>
+    <div class="session">
+      <span id="nav-user" class="session-user"></span>
+      <button type="button" id="logout" class="link-btn">Salir</button>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -4,6 +4,10 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 
+### Secretos / logs ###
+.env
+*.log
+
 ### STS ###
 .apt_generated
 .classpath
@@ -31,3 +35,10 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### SO ###
+.DS_Store
+
+uploads/
+
+uploads/
